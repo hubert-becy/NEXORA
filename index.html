@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -36,13 +37,13 @@
     .lead{font-size:18px;color:var(--muted);max-width:590px}
     .actions{display:flex;gap:13px;flex-wrap:wrap;margin:30px 0 22px}
     .note{font-size:12px;color:#8292a8}
-    .visual{position:relative;min-height:390px;display:grid;place-items:center}
+    .visual{position:relative;min-height:390px;display:grid;place-items:center;min-width:0;width:100%}
     .glow{position:absolute;width:290px;height:290px;background:rgba(22,199,154,.17);filter:blur(65px);border-radius:50%}
-    .mock{position:relative;width:min(100%,420px);padding:22px;border:1px solid rgba(255,255,255,.14);border-radius:25px;background:linear-gradient(145deg,rgba(23,42,65,.96),rgba(11,23,39,.96));box-shadow:0 28px 90px rgba(0,0,0,.35);transform:rotate(2deg)}
-    .mock-top{display:flex;align-items:center;justify-content:space-between;padding-bottom:18px;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}
+    .mock{position:relative;width:min(100%,420px);min-width:0;padding:22px;border:1px solid rgba(255,255,255,.14);border-radius:25px;background:linear-gradient(145deg,rgba(23,42,65,.96),rgba(11,23,39,.96));box-shadow:0 28px 90px rgba(0,0,0,.35);transform:rotate(2deg)}
+    .mock-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:18px;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}
     .mock-title{font-weight:800;color:var(--text);letter-spacing:1.5px}
     .mock-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
-    .mock-card{padding:17px 14px;background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:15px;min-height:112px}
+    .mock-card{padding:17px 14px;background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:15px;min-height:112px;min-width:0}
     .mock-icon{font-size:23px}.mock-card b{display:block;margin-top:8px}.mock-card small{color:var(--muted)}
     .chat{margin-top:13px;padding:15px;background:rgba(22,199,154,.08);border:1px solid rgba(22,199,154,.2);border-radius:14px;font-size:13px;color:#c9f7e9}
     section{padding:76px 0}
@@ -60,7 +61,29 @@
     .cta h2{font-size:clamp(28px,4vw,40px);line-height:1.15;margin:0 0 12px}.cta p{color:var(--muted);max-width:650px}
     footer{border-top:1px solid var(--line);padding:28px 0;color:#8493a8;font-size:13px}
     .foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-    @media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:65px;gap:15px}.visual{min-height:340px}.cards{grid-template-columns:1fr}.features{grid-template-columns:1fr}.navlinks{display:none}.cta{padding:28px}}
+
+    /* Adaptation mobile : le panneau reste droit et ne déborde pas de l'écran. */
+    @media(max-width:800px){
+      .hero{grid-template-columns:1fr;padding-top:65px;gap:15px}
+      .visual{min-height:auto;padding:22px 0 10px}
+      .mock{width:100%;max-width:420px;transform:none;padding:18px}
+      .mock-top{flex-wrap:wrap;align-items:flex-start}
+      .mock-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+      .mock-card{padding:14px 12px;min-height:106px}
+      .cards{grid-template-columns:1fr}
+      .features{grid-template-columns:1fr}
+      .navlinks{display:none}
+      .cta{padding:28px}
+    }
+    @media(max-width:380px){
+      .wrap{width:calc(100% - 28px)}
+      .mock{padding:14px}
+      .mock-top{font-size:10px}
+      .mock-card{padding:12px 10px}
+      .mock-card b{font-size:13px}
+      .mock-card small{font-size:11px}
+      .chat{font-size:12px;padding:12px}
+    }
   </style>
 </head>
 <body>
@@ -75,7 +98,6 @@
     </nav>
   </div>
 </header>
-
 <main>
   <section class="wrap hero" id="accueil">
     <div>
@@ -102,7 +124,6 @@
       </div>
     </div>
   </section>
-
   <section id="univers">
     <div class="wrap">
       <div class="section-head">
@@ -117,7 +138,6 @@
       </div>
     </div>
   </section>
-
   <section id="avantages">
     <div class="wrap">
       <div class="section-head">
@@ -133,21 +153,18 @@
       </div>
     </div>
   </section>
-
   <section id="contact">
     <div class="wrap">
       <div class="cta">
         <div class="eyebrow">Le projet NEXORA</div>
         <h2>Prêt à découvrir une nouvelle façon d'apprendre et de créer&nbsp;?</h2>
         <p>Le lancement public se prépare. Suis l'évolution de NEXORA et reviens bientôt pour découvrir les prochaines étapes.</p>
-        <!-- Remplacer le lien ci-dessous par l'URL d'un formulaire d'inscription ou d'une page de contact avant publication. -->
         <a class="btn btn-primary" id="waitlistLink" href="#" onclick="return openWaitlist(event)">Être informé du lancement →</a>
         <p class="note" id="waitlistHint">Le lien d'inscription sera activé avant la publication.</p>
       </div>
     </div>
   </section>
 </main>
-
 <footer>
   <div class="wrap foot">
     <span>© <span id="year"></span> NEXORA. Tous droits réservés.</span>
@@ -155,7 +172,7 @@
   </div>
 </footer>
 <script>
-  // IMPORTANT : colle ici le lien de ton formulaire Google Forms avant de publier.
+  // Formulaire Google Forms de NEXORA
   const WAITLIST_URL = "https://docs.google.com/forms/d/e/1FAIpQLSf8ps_fonK93jsB3mLI_1Eb_xpEJHy9pe-TCsso1mogS11aCg/viewform?usp=header";
   document.getElementById("year").textContent = new Date().getFullYear();
   function openWaitlist(event) {
