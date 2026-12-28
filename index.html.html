@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08111f">
+  <meta name="description" content="NEXORA réunit l'intelligence artificielle, le développement et l'apprentissage de la cybersécurité dans un même espace.">
+  <title>NEXORA — Apprendre. Créer. Évoluer.</title>
+  <style>
+    :root {
+      --bg:#08111f; --panel:#101d30; --panel2:#14243a; --text:#f4f7fb;
+      --muted:#a7b5c8; --green:#16c79a; --blue:#819cff; --line:rgba(255,255,255,.10);
+      --radius:22px; --max:1120px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:radial-gradient(ellipse at 80% 0%,rgba(22,199,154,.12),transparent 32%),var(--bg);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif;line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
+    header{position:sticky;top:0;z-index:10;background:rgba(8,17,31,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+    nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:2px;font-size:19px}
+    .logo{width:38px;height:38px;border:2px solid var(--green);border-radius:12px;display:grid;place-items:center;color:var(--green);font-weight:900;transform:rotate(45deg)}
+    .logo span{transform:rotate(-45deg)}
+    .navlinks{display:flex;align-items:center;gap:25px;color:var(--muted);font-size:14px}
+    .navlinks a:hover{color:var(--text)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 19px;border-radius:12px;font-weight:750;border:1px solid transparent;transition:.2s;cursor:pointer}
+    .btn-primary{background:var(--green);color:#04140f;box-shadow:0 8px 30px rgba(22,199,154,.18)}
+    .btn-primary:hover{transform:translateY(-2px);filter:brightness(1.06)}
+    .btn-ghost{border-color:var(--line);color:var(--text);background:rgba(255,255,255,.03)}
+    .hero{padding:94px 0 80px;display:grid;grid-template-columns:1.12fr .88fr;gap:55px;align-items:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(22,199,154,.28);background:rgba(22,199,154,.08);color:#7ce6c8;padding:7px 12px;border-radius:99px;font-size:12px;font-weight:750;letter-spacing:.7px;text-transform:uppercase}
+    .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+    h1{font-size:clamp(42px,6vw,68px);line-height:1.06;letter-spacing:-2.6px;margin:22px 0}
+    .gradient{background:linear-gradient(95deg,#fff 15%,#8debd2 65%,#819cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .lead{font-size:18px;color:var(--muted);max-width:590px}
+    .actions{display:flex;gap:13px;flex-wrap:wrap;margin:30px 0 22px}
+    .note{font-size:12px;color:#8292a8}
+    .visual{position:relative;min-height:390px;display:grid;place-items:center}
+    .glow{position:absolute;width:290px;height:290px;background:rgba(22,199,154,.17);filter:blur(65px);border-radius:50%}
+    .mock{position:relative;width:min(100%,420px);padding:22px;border:1px solid rgba(255,255,255,.14);border-radius:25px;background:linear-gradient(145deg,rgba(23,42,65,.96),rgba(11,23,39,.96));box-shadow:0 28px 90px rgba(0,0,0,.35);transform:rotate(2deg)}
+    .mock-top{display:flex;align-items:center;justify-content:space-between;padding-bottom:18px;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}
+    .mock-title{font-weight:800;color:var(--text);letter-spacing:1.5px}
+    .mock-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+    .mock-card{padding:17px 14px;background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:15px;min-height:112px}
+    .mock-icon{font-size:23px}.mock-card b{display:block;margin-top:8px}.mock-card small{color:var(--muted)}
+    .chat{margin-top:13px;padding:15px;background:rgba(22,199,154,.08);border:1px solid rgba(22,199,154,.2);border-radius:14px;font-size:13px;color:#c9f7e9}
+    section{padding:76px 0}
+    .section-head{text-align:center;max-width:700px;margin:0 auto 38px}
+    .section-head h2{font-size:clamp(29px,4vw,42px);letter-spacing:-1.2px;line-height:1.15;margin:12px 0}
+    .section-head p{color:var(--muted);margin:0}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+    .card{background:linear-gradient(160deg,rgba(20,36,58,.92),rgba(13,26,43,.92));border:1px solid var(--line);border-radius:var(--radius);padding:25px}
+    .card .icon{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:rgba(22,199,154,.11);font-size:23px}
+    .card h3{margin:17px 0 7px;font-size:20px}.card p{color:var(--muted);font-size:14px;margin:0}
+    .features{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .feature{display:flex;gap:14px;padding:18px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.025)}
+    .check{color:var(--green);font-weight:900;font-size:19px}.feature b{display:block}.feature span:last-child{font-size:13px;color:var(--muted)}
+    .cta{padding:42px;border:1px solid rgba(22,199,154,.24);border-radius:28px;background:radial-gradient(ellipse at 100% 0%,rgba(22,199,154,.15),transparent 55%),var(--panel)}
+    .cta h2{font-size:clamp(28px,4vw,40px);line-height:1.15;margin:0 0 12px}.cta p{color:var(--muted);max-width:650px}
+    footer{border-top:1px solid var(--line);padding:28px 0;color:#8493a8;font-size:13px}
+    .foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    @media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:65px;gap:15px}.visual{min-height:340px}.cards{grid-template-columns:1fr}.features{grid-template-columns:1fr}.navlinks{display:none}.cta{padding:28px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="#accueil"><span class="logo"><span>N</span></span>NEXORA</a>
+      <div class="navlinks">
+        <a href="#univers">Nos univers</a><a href="#avantages">Pourquoi NEXORA</a><a href="#contact">Découvrir</a>
+      </div>
+      <a class="btn btn-primary" href="#contact">Découvrir NEXORA</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="wrap hero" id="accueil">
+    <div>
+      <div class="eyebrow"><span class="dot"></span> Un espace pour apprendre et créer</div>
+      <h1>Apprendre.<br><span class="gradient">Créer. Évoluer.</span></h1>
+      <p class="lead">NEXORA rassemble l'intelligence artificielle, le développement et l'apprentissage de la cybersécurité dans un seul espace numérique.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#univers">Explorer NEXORA <span aria-hidden="true">&nbsp;→</span></a>
+        <a class="btn btn-ghost" href="#contact">Suivre le lancement</a>
+      </div>
+      <p class="note">Une plateforme pensée pour apprendre, expérimenter et faire avancer ses idées.</p>
+    </div>
+    <div class="visual" aria-label="Aperçu illustratif de l'interface NEXORA">
+      <div class="glow"></div>
+      <div class="mock">
+        <div class="mock-top"><span class="mock-title">NEXORA</span><span>VOTRE ESPACE NUMÉRIQUE</span></div>
+        <div class="mock-grid">
+          <div class="mock-card"><span class="mock-icon">✦</span><b>NEXORA AI</b><small>Comprendre et imaginer</small></div>
+          <div class="mock-card"><span class="mock-icon">⌘</span><b>Developer</b><small>Apprendre à coder</small></div>
+          <div class="mock-card"><span class="mock-icon">⬡</span><b>Security</b><small>Apprendre à se protéger</small></div>
+          <div class="mock-card"><span class="mock-icon">▤</span><b>Workspace</b><small>Organiser ses projets</small></div>
+        </div>
+        <div class="chat">✦ Un seul espace. Des possibilités pour apprendre, créer et progresser.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="univers">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Les univers NEXORA</div>
+        <h2>Tout commence par une idée.</h2>
+        <p>Des outils complémentaires pour transformer la curiosité en compétences et les idées en projets.</p>
+      </div>
+      <div class="cards">
+        <article class="card"><div class="icon">✦</div><h3>NEXORA AI</h3><p>Un assistant pour poser des questions, comprendre des notions, rédiger et avancer dans ses projets.</p></article>
+        <article class="card"><div class="icon">⌘</div><h3>Developer</h3><p>Un espace pour apprendre la programmation, découvrir les concepts et développer ses projets étape par étape.</p></article>
+        <article class="card"><div class="icon">⬡</div><h3>Security</h3><p>Découvrir les principes de cybersécurité, les bonnes pratiques et les méthodes de protection numérique.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="avantages">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Une expérience unifiée</div>
+        <h2>Un espace pour passer à l'action.</h2>
+        <p>NEXORA a pour ambition de réunir apprentissage, création et organisation dans une expérience cohérente.</p>
+      </div>
+      <div class="features">
+        <div class="feature"><span class="check">✓</span><div><b>Apprendre à son rythme</b><span>Explorer les notions et progresser étape par étape.</span></div></div>
+        <div class="feature"><span class="check">✓</span><div><b>Créer et expérimenter</b><span>Développer des idées et travailler sur des projets.</span></div></div>
+        <div class="feature"><span class="check">✓</span><div><b>Organiser son travail</b><span>Retrouver ses espaces et suivre ses activités.</span></div></div>
+        <div class="feature"><span class="check">✓</span><div><b>Développer ses compétences</b><span>Explorer l'IA, le code et la sécurité numérique.</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="cta">
+        <div class="eyebrow">Le projet NEXORA</div>
+        <h2>Prêt à découvrir une nouvelle façon d'apprendre et de créer&nbsp;?</h2>
+        <p>Le lancement public se prépare. Suis l'évolution de NEXORA et reviens bientôt pour découvrir les prochaines étapes.</p>
+        <!-- Remplacer le lien ci-dessous par l'URL d'un formulaire d'inscription ou d'une page de contact avant publication. -->
+        <a class="btn btn-primary" id="waitlistLink" href="#" onclick="return openWaitlist(event)">Être informé du lancement →</a>
+        <p class="note" id="waitlistHint">Le lien d'inscription sera activé avant la publication.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© <span id="year"></span> NEXORA. Tous droits réservés.</span>
+    <span>Apprendre. Créer. Évoluer.</span>
+  </div>
+</footer>
+<script>
+  // IMPORTANT : colle ici le lien de ton formulaire Google Forms avant de publier.
+  const WAITLIST_URL = "AJOUTE_ICI_TON_LIEN_GOOGLE_FORMS";
+  document.getElementById("year").textContent = new Date().getFullYear();
+  function openWaitlist(event) {
+    event.preventDefault();
+    if (!WAITLIST_URL.startsWith("https://")) {
+      document.getElementById("waitlistHint").textContent =
+        "Inscription bientôt disponible : le formulaire n'est pas encore connecté.";
+      return false;
+    }
+    window.open(WAITLIST_URL, "_blank", "noopener,noreferrer");
+    return false;
+  }
+</script>
+</body>
+</html>
